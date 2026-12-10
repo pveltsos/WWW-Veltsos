@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veltsos</title>
+<meta name="claude:search" content="A single-page family website for the Veltsos name. The name is set as seven letter tiles, each paired with its Greek letter, over a night-blue animated globe where arcs travel from Greece to Switzerland, France, Germany, Egypt, Louisiana and Minnesota and each country's flag lights up. Below are figures about the name, its spelling, a filterable feed of news and publications, and a contact section. Heritage or genealogy landing page.">
+<meta name="description" content="The Veltsos family name: from Greece across Europe, to Egypt and to America.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=GFS+Didot&family=Commissioner:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed and proud: a family heritage page
+   IDEA   a night sky over the Aegean, where the family's places are lit like a constellation
+   PICTURE a dark-blue orthographic globe; arcs leave Greece and each place's flag lights up
+   COLOUR Greek flag blue night band, white light, terracotta (pottery) accent; white pages below, deep blue at night
+   TYPE   GFS Didot (Greek Font Society) for the name and titles + Commissioner for text
+   LAYOUT laptop: letters across the sky, stops list left of a large globe; phone: letters, globe, stops */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071630);--ink:light-dark(#0d1b2e,#e8eef8);--mute:light-dark(#4a5870,#9fb0cc);--blue:light-dark(#0d5eaf,#7fb2f0);--accent:light-dark(#c4481f,#ef7a50);--line:light-dark(#dfe6f0,#1c3157);--tint:light-dark(#f2f6fb,#0b1f40)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--blue)}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font:400 clamp(32px,4.4vw,50px)/1.05 "GFS Didot",Georgia,serif;letter-spacing:-.01em;margin:0 0 .4em;text-wrap:balance}
+h3{font:700 17px/1.3 Commissioner,sans-serif;margin:0 0 4px}
+p{margin:0 0 1em;max-width:66ch}
+.lead{font-size:19px;color:var(--mute)}
+.small{font-size:13.5px;color:var(--mute)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* hero: one fixed night palette */
+.hero{background:radial-gradient(120% 80% at 70% 70%,#0c4aa0 0%,#08306e 38%,#051c45 75%,#04142f 100%);color:#f2f6ff;position:relative}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:18px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:0 auto}
+.mark{font:400 22px "GFS Didot",Georgia,serif;color:#fff;text-decoration:none;letter-spacing:.02em}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.top nav a{color:#cfdcf5;text-decoration:none;font-size:15px;padding:10px 0}
+.top nav a:hover{color:#fff;text-decoration:underline}
+.name{display:flex;justify-content:center;gap:clamp(4px,1.1vw,14px);margin:clamp(20px,4vw,44px) 0 6px;padding:0 max(5vw,16px)}
+.l{display:grid;justify-items:center;width:clamp(42px,10.5vw,128px);padding:clamp(6px,1vw,14px) 0 clamp(6px,.8vw,10px);border:1px solid rgba(255,255,255,.18);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*110ms)}
+.l b{font:400 clamp(40px,10vw,118px)/1 "GFS Didot",Georgia,serif}
+.l i{font:400 clamp(14px,2.2vw,24px)/1.2 "GFS Didot",Georgia,serif;font-style:normal;color:#9fc3ff}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sub{text-align:center;color:#cfdcf5;font-size:clamp(16px,1.6vw,19px);margin:14px auto 0;padding:0 16px;max-width:none}
+.stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) clamp(28px,4vw,48px)}
+.globe{position:relative;height:max(360px,min(48vw,600px,calc(100svh - 380px)));touch-action:pan-y;cursor:grab}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%}
+.stops{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.stops button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:48px;padding:7px 12px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(4,20,47,.45);text-align:left;color:#dfe9fb;transition:background .3s,border-color .3s,opacity .3s;opacity:.55}
+.stops button.lit{opacity:1}
+.stops button.on{border-color:#ef7a50;background:rgba(239,122,80,.16)}
+.stops img{width:34px;height:23px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
+.stops b{display:block;font-weight:500;color:#fff;line-height:1.2}
+.stops small{display:block;font-size:13px;color:#a9bfe3}
+.stops .km{font-size:13px;color:#a9bfe3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hint{font-size:13px;color:#a9bfe3;margin:10px 2px 0}
+
+/* numbers */
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
+.fig1{background:var(--bg);padding:22px 20px 18px}
+.fig1 strong{display:block;font:400 clamp(44px,5.4vw,68px)/1 "GFS Didot",Georgia,serif;color:var(--accent);white-space:nowrap}
+.fig1 span{display:block;margin-top:8px;font-weight:500}
+.fig1 small{display:block;color:var(--mute);font-size:13.5px;line-height:1.4}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.flags img{width:30px;height:20px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px var(--line)}
+
+/* name */
+.nameband{background:var(--tint)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:start}
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-bottom:14px}
+.map div{display:grid;justify-items:center;padding:12px 0 10px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.map b{font:400 clamp(28px,3.6vw,44px)/1 "GFS Didot",Georgia,serif;color:var(--blue)}
+.map span{font:400 clamp(18px,2vw,24px)/1.2 "GFS Didot",Georgia,serif}
+.map small{font-size:13px;color:var(--mute)}
+.notes{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.notes li{padding-left:16px;border-left:2px solid var(--line)}
+
+/* latest */
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:22px 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px}
+.chips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:light-dark(#fff,#071630)}
+.chips em{font-style:normal;opacity:.7;margin-left:6px;font-size:13px}
+.feed{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.feed li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
+.feed time{color:var(--mute);font-size:14.5px;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:2px}
+.feed a{color:var(--ink);text-decoration:none;font-weight:500;font-size:17px;line-height:1.4}
+.feed a:hover{color:var(--blue);text-decoration:underline}
+.feed .meta{display:block;color:var(--mute);font-size:14px;margin-top:3px}
+.tag{display:inline-block;font-size:13px;font-weight:500;padding:0 8px;border-radius:4px;margin-right:8px;background:var(--tint);color:var(--blue)}
+.tag.news{color:var(--accent)}
+.more{margin-top:18px;min-height:44px;padding:0 20px;border:1px solid var(--ink);border-radius:999px;background:none}
+.empty{padding:28px 0;color:var(--mute)}
+
+/* contact */
+.contact{background:#062a66;color:#eef4ff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:end}
+.contact p{color:#c9d8f2}
+.mail{font:400 clamp(30px,5vw,60px)/1.1 "GFS Didot",Georgia,serif;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+.mail:hover{text-decoration:underline;text-decoration-thickness:1px}
+.copy{min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #fff;background:#fff;color:#062a66;font-weight:700;white-space:nowrap}
+footer{background:#04142f;color:#8fa5c9;font-size:13.5px;padding:20px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+footer a{color:#cfdcf5}
+
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.stage .globe{order:-1}.stops{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}.stops li:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{gap:2px 16px}.feed li{grid-template-columns:minmax(0,1fr)}.contact .wrap{grid-template-columns:minmax(0,1fr)}.map{gap:3px}}
+@media(prefers-reduced-motion:reduce){.l{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero" id="journey">
+  <div class="top">
+    <a class="mark" href="#journey">Veltsos</a>
+    <nav aria-label="Sections"><a href="#numbers">Numbers</a><a href="#name">The name</a><a href="#latest">Latest</a><a href="#contact">Contact</a></nav>
+  </div>
+  <h1 class="name" aria-label="Veltsos, in Greek Βέλτσος">
+    <span class="l" style="--i:0" aria-hidden="true"><b>V</b><i>Β</i></span>
+    <span class="l" style="--i:1" aria-hidden="true"><b>E</b><i>έ</i></span>
+    <span class="l" style="--i:2" aria-hidden="true"><b>L</b><i>λ</i></span>
+    <span class="l" style="--i:3" aria-hidden="true"><b>T</b><i>τ</i></span>
+    <span class="l" style="--i:4" aria-hidden="true"><b>S</b><i>σ</i></span>
+    <span class="l" style="--i:5" aria-hidden="true"><b>O</b><i>ο</i></span>
+    <span class="l" style="--i:6" aria-hidden="true"><b>S</b><i>ς</i></span>
+  </h1>
+  <p class="sub">One family name, carried from Greece across Europe, to Egypt and to America.</p>
+  <div class="stage">
+    <div>
+      <ul class="stops" id="stops"></ul>
+      <p class="hint">Choose a place, or drag the globe.</p>
+    </div>
+    <div class="globe"><canvas id="globe" role="img" aria-label="Globe with arcs from Greece to Switzerland, France, Germany, Egypt, Louisiana and Minnesota"></canvas></div>
+  </div>
+</header>
+
+<main>
+<section class="band" id="numbers">
+  <div class="wrap">
+    <h2>The numbers</h2>
+    <p class="lead">Seven letters, six countries, three continents, and a name that has found its way into scholarship from evolutionary biology to rhetoric.</p>
+    <div class="figs" id="figs"></div>
+    <p class="small" id="figsrc" style="margin-top:12px"></p>
+  </div>
+</section>
+
+<section class="band nameband" id="name">
+  <div class="wrap two">
+    <div>
+      <h2>The name</h2>
+      <p class="lead">Veltsos is the Latin-alphabet form of the Greek surname Βέλτσος. Each of its seven Greek letters maps to exactly one Latin letter.</p>
+      <div class="map" id="map"></div>
+      <p class="small">The modern Greek letter Β (víta) sounds like V, which is why the name begins with V and not B. The final σ takes its end-of-word form, ς.</p>
+    </div>
+    <div>
+      <h3>How it travelled</h3>
+      <ul class="notes">
+        <li><b>Greece.</b> The name begins here, with the stress on the first syllable: VEL-tsos.</li>
+        <li><b>Switzerland, France and Germany.</b> Branches across Europe.</li>
+        <li><b>Egypt.</b> A branch across the Mediterranean.</li>
+        <li><b>Louisiana and Minnesota.</b> Across the Atlantic, in the American South and the Upper Midwest.</li>
+      </ul>
+      <p class="small" style="margin-top:16px">The full history of the name from the original veltsos.com page will be added here.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="latest">
+  <div class="wrap">
+    <h2>Latest news and publications</h2>
+    <p class="lead">Recent work by Chris, Jennifer, Paris, Philippe and others who share the name.</p>
+    <div class="bar">
+      <div class="chips" id="who" role="group" aria-label="Filter by person"></div>
+      <div class="chips" id="kind" role="group" aria-label="Filter by type"></div>
+    </div>
+    <ul class="feed" id="feed"></ul>
+    <button class="more" id="more" hidden></button>
+    <p class="small" id="updated" style="margin-top:16px"></p>
+  </div>
+</section>
+</main>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Are you a Veltsos, or researching the name? Share your branch of the story, a publication to add, or a correction.</p>
+      <a class="mail" href="mailto:info@veltsos.com">info@veltsos.com</a>
+    </div>
+    <button class="copy" id="copy" type="button">Copy address</button>
+  </div>
+</section>
+<footer><div class="wrap"><span>© <span id="yr"></span> The Veltsos family</span><span>Publications from <a href="https://openalex.org">OpenAlex</a>, news from Google News</span></div></footer>
+
+<script id="feed-data" type="application/json">__FEED__</script>
+<script id="land-data" type="application/json">__LAND__</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('yr').textContent = new Date().getFullYear();
+
+/* ---------- flags (inline SVG) ---------- */
+const svg = (vb, body) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" preserveAspectRatio="none">${body}</svg>`);
+const usStars = Array.from({length: 20}, (_, i) => `<circle cx="${0.9 + (i % 5) * 1.5}" cy="${0.7 + Math.floor(i / 5) * 1.3}" r=".32" fill="#fff"/>`).join('');
+const FLAGS = {
+  gr: svg('0 0 27 18', Array.from({length: 9}, (_, i) => `<rect y="${i*2}" width="27" height="2" fill="${i%2?'#fff':'#0d5eaf'}"/>`).join('') + '<rect width="10" height="10" fill="#0d5eaf"/><rect x="4" width="2" height="10" fill="#fff"/><rect y="4" width="10" height="2" fill="#fff"/>'),
+  ch: svg('0 0 32 32', '<rect width="32" height="32" fill="#da291c"/><rect x="13" y="6" width="6" height="20" fill="#fff"/><rect x="6" y="13" width="20" height="6" fill="#fff"/>'),
+  fr: svg('0 0 3 2', '<rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/>'),
+  de: svg('0 0 5 3', '<rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#dd0000"/><rect y="2" width="5" height="1" fill="#ffce00"/>'),
+  eg: svg('0 0 9 6', '<rect width="9" height="2" fill="#ce1126"/><rect y="2" width="9" height="2" fill="#fff"/><rect y="4" width="9" height="2" fill="#000"/><path d="M4.5 2.25c-.35 0-.5.3-.5.55l-.9-.25.35.9.55.15v.55h1v-.55l.55-.15.35-.9-.9.25c0-.25-.15-.55-.5-.55z" fill="#c09300"/>'),
+  us: svg('0 0 19 10', Array.from({length: 13}, (_, i) => `<rect y="${i*10/13}" width="19" height="${10/13+.01}" fill="${i%2?'#fff':'#b22234'}"/>`).join('') + `<rect width="7.6" height="${70/13}" fill="#3c3b6e"/>` + usStars),
+};
+const IMG = Object.fromEntries(Object.entries(FLAGS).map(([k, src]) => { const im = new Image(); im.src = src; return [k, im]; }));
+
+/* ---------- places ---------- */
+const ORIGIN = [21.8, 39.6];
+const STOPS = [
+  {id: 'gr', name: 'Greece', note: 'Where the name begins', at: ORIGIN, flag: 'gr'},
+  {id: 'ch', name: 'Switzerland', note: 'Across Europe', at: [8.2, 46.8], flag: 'ch'},
+  {id: 'fr', name: 'France', note: 'Across Europe', at: [2.4, 46.6], flag: 'fr'},
+  {id: 'de', name: 'Germany', note: 'Across Europe', at: [10.4, 51.1], flag: 'de'},
+  {id: 'eg', name: 'Egypt', note: 'Across the Mediterranean', at: [31.2, 30.0], flag: 'eg'},
+  {id: 'la', name: 'Louisiana', note: 'United States', at: [-91.9, 30.9], flag: 'us'},
+  {id: 'mn', name: 'Minnesota', note: 'United States', at: [-94.3, 46.3], flag: 'us'},
+];
+const km = s => Math.round(d3.geoDistance(ORIGIN, s.at) * 6371 / 10) * 10;
+$('stops').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-i="${i}"><img src="${FLAGS[s.flag]}" alt=""><span><b>${esc(s.name)}</b><small>${esc(s.note)}</small></span><span class="km">${i ? km(s).toLocaleString('en-US') + ' km' : 'Origin'}</span></button></li>`).join('');
+const btns = [...document.querySelectorAll('#stops button')];
+
+/* ---------- globe ---------- */
+const LANDTOPO = JSON.parse($('land-data').textContent);
+const land = topojson.feature(LANDTOPO, LANDTOPO.objects.land);
+const cv = $('globe'), ctx = cv.getContext('2d');
+const proj = d3.geoOrthographic().clipAngle(90).precision(0.4);
+const path = d3.geoPath(proj, ctx);
+const grat = d3.geoGraticule10();
+const OVERVIEW = [38, -28, 0];
+let W = 0, H = 0, R = 0, rot = reduce ? OVERVIEW.slice() : [-ORIGIN[0], -ORIGIN[1] * .7, 0];
+const prog = STOPS.map((_, i) => (reduce || i === 0) ? 1 : 0);
+const lit = STOPS.map((_, i) => reduce || i === 0);
+let active = reduce ? -1 : 0, stars = [];
+
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+function size() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  R = Math.min(W / 2, H / 2) - 26;
+  proj.scale(R).translate([W / 2, H / 2]);
+  seed = 7; stars = Array.from({length: Math.round(W * H / 2600)}, () => [rnd() * W, rnd() * H, rnd() * 1.1 + .3, rnd() * .6 + .2]);
+}
+function draw() {
+  proj.rotate(rot);
+  ctx.clearRect(0, 0, W, H);
+  for (const [x, y, r, a] of stars) { ctx.globalAlpha = a; ctx.fillStyle = '#fff'; ctx.fillRect(x, y, r, r); }
+  ctx.globalAlpha = 1;
+  const cx = W / 2, cy = H / 2;
+  let g = ctx.createRadialGradient(cx, cy, R * .9, cx, cy, R * 1.18);
+  g.addColorStop(0, 'rgba(120,180,255,.35)'); g.addColorStop(1, 'rgba(120,180,255,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, R * 1.18, 0, 7); ctx.fill();
+  g = ctx.createRadialGradient(cx - R * .35, cy - R * .4, R * .1, cx, cy, R);
+  g.addColorStop(0, '#1d63c4'); g.addColorStop(1, '#06224f');
+  ctx.fillStyle = g; ctx.beginPath(); path({type: 'Sphere'}); ctx.fill();
+  ctx.beginPath(); path(grat); ctx.strokeStyle = 'rgba(255,255,255,.07)'; ctx.lineWidth = .7; ctx.stroke();
+  ctx.beginPath(); path(land); ctx.fillStyle = 'rgba(170,205,255,.26)'; ctx.fill(); ctx.strokeStyle = 'rgba(230,240,255,.55)'; ctx.lineWidth = .7; ctx.stroke();
+  // arcs
+  ctx.lineCap = 'round';
+  STOPS.forEach((s, i) => {
+    if (!i || prog[i] <= 0) return;
+    const f = d3.geoInterpolate(ORIGIN, s.at), n = 64, m = Math.max(1, Math.round(n * prog[i]));
+    const line = {type: 'LineString', coordinates: Array.from({length: m + 1}, (_, k) => f(k / n))};
+    ctx.beginPath(); path(line); ctx.strokeStyle = i === active ? 'rgba(239,122,80,.35)' : 'rgba(255,255,255,.18)'; ctx.lineWidth = 6; ctx.stroke();
+    ctx.beginPath(); path(line); ctx.strokeStyle = i === active ? '#ffb08f' : 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.6; ctx.stroke();
+  });
+  // pins and flags
+  const center = proj.invert([cx, cy]);
+  STOPS.forEach((s, i) => {
+    if (d3.geoDistance(s.at, center) > 1.5) return;
+    const [x, y] = proj(s.at), on = lit[i];
+    ctx.fillStyle = on ? '#fff' : 'rgba(255,255,255,.4)';
+    ctx.beginPath(); ctx.arc(x, y, i === active ? 4.5 : 3, 0, 7); ctx.fill();
+    if (i === active) { ctx.strokeStyle = 'rgba(239,122,80,.8)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, 9 + 3 * Math.sin(performance.now() / 300), 0, 7); ctx.stroke(); }
+    if (!on) return;
+    const big = i === active, fw = big ? 30 : 20, fh = s.flag === 'ch' ? fw : fw * 2 / 3, up = big ? 26 : 18;
+    // neighbours in Europe: fan the small flags so they don't overlap
+    const dx = ({ch: -14, fr: -30, de: 4})[s.id] ?? 0, fx = x + (big ? 0 : dx), fy = y - up - fh;
+    ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(fx, fy + fh); ctx.stroke();
+    ctx.shadowColor = 'rgba(0,0,0,.4)'; ctx.shadowBlur = 6;
+    if (IMG[s.flag].complete) ctx.drawImage(IMG[s.flag], fx, fy, fw, fh);
+    ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.strokeRect(fx + .5, fy + .5, fw - 1, fh - 1);
+    if (big) {
+      ctx.font = '500 15px Commissioner, sans-serif'; ctx.textBaseline = 'middle';
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(4,20,47,.85)'; ctx.strokeText(s.name, fx + fw + 8, fy + fh / 2);
+      ctx.fillStyle = '#fff'; ctx.fillText(s.name, fx + fw + 8, fy + fh / 2);
+    }
+  });
+}
+const sync = () => btns.forEach((b, i) => { b.classList.toggle('lit', lit[i]); b.classList.toggle('on', i === active); b.setAttribute('aria-pressed', i === active); });
+
+/* timeline: fly to a stop, draw its arc, light its flag */
+let anim = null, idleFrom = 0, dragging = false, visible = true;
+const ease = d3.easeCubicInOut;
+function fly(i, dur = 900) {
+  const s = STOPS[i], to = [-s.at[0], -s.at[1] * .7, 0];
+  const r = d3.interpolate(rot.slice(), to), p0 = prog[i];
+  active = i; sync();
+  return new Promise(res => { anim = {t0: performance.now(), dur, step: t => { rot = r(ease(t)); if (i) prog[i] = Math.max(p0, Math.min(1, (t - .25) / .75)); }, done: () => { lit[i] = true; prog[i] = 1; sync(); res(); }}; });
+}
+function overview(dur = 1400) {
+  const r = d3.interpolate(rot.slice(), OVERVIEW);
+  return new Promise(res => { anim = {t0: performance.now(), dur, step: t => { rot = r(ease(t)); }, done: res}; });
+}
+function frame(now) {
+  if (anim) {
+    const t = Math.min(1, (now - anim.t0) / anim.dur); anim.step(t);
+    if (t >= 1) { const a = anim; anim = null; a.done(); }
+  } else if (!dragging && idleFrom && now > idleFrom) {
+    rot = [OVERVIEW[0] + 22 * Math.sin((now - idleFrom) / 9000), OVERVIEW[1], 0];
+  }
+  draw();
+  if (!reduce && visible) requestAnimationFrame(frame);
+}
+async function tour() {
+  await new Promise(r => setTimeout(r, 700));
+  for (let i = 1; i < STOPS.length; i++) await fly(i, i === 1 ? 800 : 750);
+  active = -1; sync(); await overview(); idleFrom = performance.now();
+}
+async function go(i) {
+  idleFrom = 0; await fly(i); await new Promise(r => setTimeout(r, 4000));
+  if (!anim && active === i) { await overview(); active = -1; sync(); idleFrom = performance.now(); }
+}
+btns.forEach((b, i) => b.addEventListener('click', () => { if (reduce) { rot = [-STOPS[i].at[0], -STOPS[i].at[1] * .7, 0]; active = i; sync(); draw(); } else go(i); }));
+
+d3.select(cv).call(d3.drag()
+  .on('start', () => { dragging = true; anim = null; idleFrom = 0; cv.style.cursor = 'grabbing'; })
+  .on('drag', e => { const k = 75 / R; rot = [rot[0] + e.dx * k, Math.max(-70, Math.min(70, rot[1] - e.dy * k)), 0]; if (reduce) draw(); })
+  .on('end', () => { dragging = false; cv.style.cursor = ''; STOPS.forEach((_, i) => { lit[i] = true; prog[i] = 1; }); sync(); if (!reduce) setTimeout(() => { if (!dragging && !anim) { rot = rot.slice(); OVERVIEW[0] = rot[0]; OVERVIEW[1] = rot[1]; idleFrom = performance.now(); } }, 3000); }));
+
+const ro = new ResizeObserver(() => { size(); draw(); });
+ro.observe(cv);
+size(); sync(); draw();
+Object.values(IMG).forEach(im => im.onload = () => draw());
+if (!reduce) {
+  const io = new IntersectionObserver(([e]) => { const was = visible; visible = e.isIntersecting; if (visible && !was) requestAnimationFrame(frame); });
+  io.observe(cv);
+  requestAnimationFrame(frame); tour();
+}
+document.fonts?.ready.then(draw);
+
+/* ---------- numbers ---------- */
+const FEED = JSON.parse($('feed-data').textContent);
+const st = FEED.stats || {};
+const far = Math.round(d3.geoDistance(ORIGIN, STOPS[6].at) * 6371 / 100) * 100;
+const figs = [
+  {n: '6', t: 'Countries', s: '', flags: ['gr', 'ch', 'fr', 'de', 'eg', 'us']},
+  {n: '3', t: 'Continents', s: 'Europe, Africa and North America'},
+  {n: far.toLocaleString('en-US'), t: 'Kilometres', s: 'From Greece to Minnesota, the longest arc on the globe'},
+  {n: st.authors ?? '–', t: 'Authors named Veltsos', s: 'In the OpenAlex index of research'},
+  {n: st.works ?? '–', t: 'Scholarly works', s: 'Written by those authors'},
+  {n: '7', t: 'Letters', s: 'In both alphabets: Βέλτσος, Veltsos'},
+];
+$('figs').innerHTML = figs.map(f => `<div class="fig1"><strong>${esc(f.n)}</strong><span>${esc(f.t)}</span>${f.flags ? `<div class="flags">${f.flags.map(k => `<img src="${FLAGS[k]}" alt="">`).join('')}</div>` : `<small>${esc(f.s)}</small>`}</div>`).join('');
+const fmt = d => !d ? '' : d.endsWith('-01-01') ? d.slice(0, 4) : new Date(d + 'T12:00:00').toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'});
+$('figsrc').textContent = `Research counts from OpenAlex, refreshed ${fmt(FEED.updated)}. Distances are measured from western Greece.`;
+
+/* ---------- name map ---------- */
+const PAIRS = [['Β', 'V', 'víta'], ['έ', 'E', 'épsilon'], ['λ', 'L', 'lámda'], ['τ', 'T', 'taf'], ['σ', 'S', 'sígma'], ['ο', 'O', 'ómikron'], ['ς', 'S', 'final sígma']];
+$('map').innerHTML = PAIRS.map(([g, l, n]) => `<div><b>${g}</b><span>${l}</span></div>`).join('');
+$('map').setAttribute('aria-label', PAIRS.map(([g, l, n]) => `${g} ${n} becomes ${l}`).join(', '));
+
+/* ---------- feed ---------- */
+const PEOPLE = [...(FEED.people || []), {key: 'others', name: 'Others'}];
+const items = FEED.items || [];
+let who = 'all', kind = 'all', limit = 10;
+try { who = localStorage.getItem('v-who') || 'all'; } catch {}
+const count = k => items.filter(x => (k === 'all' || x.person === k) && (kind === 'all' || x.kind === kind)).length;
+function renderChips() {
+  $('who').innerHTML = [{key: 'all', name: 'Everyone'}, ...PEOPLE].map(p => `<button type="button" data-k="${esc(p.key)}" aria-pressed="${who === p.key}">${esc(p.name)}<em>${count(p.key)}</em></button>`).join('');
+  $('kind').innerHTML = [['all', 'All'], ['publication', 'Publications'], ['news', 'News']].map(([k, n]) => `<button type="button" data-k="${k}" aria-pressed="${kind === k}">${n}</button>`).join('');
+}
+function renderFeed() {
+  const list = items.filter(x => (who === 'all' || x.person === who) && (kind === 'all' || x.kind === kind));
+  const name = k => PEOPLE.find(p => p.key === k)?.full;
+  $('feed').innerHTML = list.slice(0, limit).map(x => `<li><time datetime="${esc(x.date)}">${esc(fmt(x.date))}</time><div><a href="${esc(x.url)}" rel="noopener">${esc(x.title)}</a><span class="meta"><span class="tag ${x.kind === 'news' ? 'news' : ''}">${x.kind === 'news' ? 'News' : esc(x.type || 'Publication')}</span>${esc([x.who || name(x.person), x.source].filter(Boolean).join(' · '))}</span></div></li>`).join('') || '<li class="empty">Nothing here yet for this filter.</li>';
+  const more = $('more'); more.hidden = list.length <= limit; more.textContent = `Show all ${list.length}`;
+}
+$('who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; who = b.dataset.k; limit = 10; try { localStorage.setItem('v-who', who); } catch {} renderChips(); renderFeed(); });
+$('kind').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; kind = b.dataset.k; limit = 10; renderChips(); renderFeed(); });
+$('more').addEventListener('click', () => { limit = 1e9; renderFeed(); });
+if (!PEOPLE.some(p => p.key === who)) who = 'all';
+renderChips(); renderFeed();
+$('updated').textContent = `Refreshed ${fmt(FEED.updated)} from OpenAlex and Google News. Updated each quarter.`;
+
+/* ---------- contact ---------- */
+$('copy').addEventListener('click', async () => {
+  const b = $('copy');
+  try { await navigator.clipboard.writeText('info@veltsos.com'); b.textContent = 'Copied'; }
+  catch { b.textContent = 'Select the address to copy'; }
+  setTimeout(() => b.textContent = 'Copy address', 2200);
+});
+}
+</script>
+</body>
+</html>

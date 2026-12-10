@@ -1,0 +1,342 @@
+{
+ "updated": "2026-12-10",
+ "people": [
+  {
+   "key": "chris",
+   "name": "Chris",
+   "full": "Chris Veltsos"
+  },
+  {
+   "key": "jennifer",
+   "name": "Jennifer",
+   "full": "Jennifer Veltsos"
+  },
+  {
+   "key": "paris",
+   "name": "Paris",
+   "full": "Paris Veltsos"
+  },
+  {
+   "key": "philippe",
+   "name": "Philippe",
+   "full": "Philippe Veltsos"
+  }
+ ],
+ "stats": {
+  "authors": 12,
+  "works": 97,
+  "variants": [
+   "Veltsos",
+   "Véltsos"
+  ]
+ },
+ "items": [
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "The evolution of extreme spatial heterochiasmy in amphibians: interactions between sex-specific meiotic program and chromosome architecture",
+   "date": "2026-11-25",
+   "type": "preprint",
+   "source": "arXiv",
+   "url": "https://doi.org/10.48550/arxiv.2611.33634"
+  },
+  {
+   "kind": "publication",
+   "person": "philippe",
+   "title": "Data standards and interoperability for health",
+   "date": "2026-09-21",
+   "type": "article",
+   "source": "BMC Proceedings",
+   "url": "https://doi.org/10.1186/s12919-026-00396-y"
+  },
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "Sex chromosome stability and turnover across vertebrates: a developmental gene regulatory network perspective",
+   "date": "2026-02-27",
+   "type": "preprint",
+   "source": "arXiv",
+   "url": "https://doi.org/10.48550/arxiv.2602.23624"
+  },
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "Non-canonical sex chromosome evolution revealed by extreme heterogeneity in homomorphic Y chromosome differentiation in the common frog",
+   "date": "2026-01-16",
+   "type": "preprint",
+   "source": "Research Square",
+   "url": "https://doi.org/10.21203/rs.3.rs-8583504/v1"
+  },
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "Coexisting Y haplotypes reveal cyclic sex chromosome differentiation around a shared sex-determining region",
+   "date": "2026-01-01",
+   "type": "preprint",
+   "source": "bioRxiv (Cold Spring Harbor Laboratory)",
+   "url": "https://doi.org/10.64898/2025.12.31.697208"
+  },
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "Gene Duplication, Translocation, and Molecular Evolution of Dmrt1 and Related Sex-Determining Genes in Anurans",
+   "date": "2025-09-11",
+   "type": "article",
+   "source": "Biomolecules",
+   "url": "https://doi.org/10.3390/biom15091306"
+  },
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "The Silene latifolia genome and its giant Y chromosome",
+   "date": "2025-02-06",
+   "type": "article",
+   "source": "Science",
+   "url": "https://doi.org/10.1126/science.adj7430"
+  },
+  {
+   "kind": "publication",
+   "person": "jennifer",
+   "title": "Managerial Communication: Strategies and Applications",
+   "date": "2025-01-01",
+   "type": "article",
+   "source": "Cornerstone (Minnesota State University, Mankato)",
+   "url": "https://cornerstone.lib.mnsu.edu/university-archives-msu-authors/498"
+  },
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "Testing the evolutionary theory of inversion polymorphisms in the yellow monkeyflower (Mimulus guttatus)",
+   "date": "2024-11-29",
+   "type": "article",
+   "source": "Nature Communications",
+   "url": "https://doi.org/10.1038/s41467-024-54534-1"
+  },
+  {
+   "kind": "publication",
+   "person": "paris",
+   "title": "The quantitative genetics of gene expression in Mimulus guttatus",
+   "date": "2024-04-11",
+   "type": "article",
+   "source": "PLoS Genetics",
+   "url": "https://doi.org/10.1371/journal.pgen.1011072"
+  },
+  {
+   "kind": "publication",
+   "person": "philippe",
+   "title": "Correction: iCHECK-DH: Guidelines and Checklist for the Reporting on Digital Health Implementations",
+   "date": "2023-05-18",
+   "type": "erratum",
+   "source": "Journal of Medical Internet Research",
+   "url": "https://doi.org/10.2196/49027"
+  },
+  {
+   "kind": "publication",
+   "person": "philippe",
+   "title": "iCHECK-DH: Guidelines and Checklist for the Reporting on Digital Health Implementations",
+   "date": "2023-05-10",
+   "type": "article",
+   "source": "Journal of Medical Internet Research",
+   "url": "https://doi.org/10.2196/46694"
+  },
+  {
+   "kind": "publication",
+   "person": "jennifer",
+   "title": "Chapter 7: Applied Rhetoric as Disciplinary Umbrella: Community, Connections, and Identity",
+   "date": "2022-01-27",
+   "type": "book chapter",
+   "source": "The WAC Clearinghouse; University Press of Colorado eBooks",
+   "url": "https://doi.org/10.37514/tpc-b.2022.1381.2.07"
+  },
+  {
+   "kind": "news",
+   "person": "others",
+   "title": "Names and notables",
+   "date": "2020-05-23",
+   "source": "Mankato Free Press",
+   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPcW1vRXBBckFvdzhWNFFNQXF1T0VTRUZxT3FZc2dBT0xWLUtmd0k4VHkyeVd6ekZwZXV1bFBnVWZfMTRpOVQyTkwyMFdnSGVNb043TmpIRXpyTUFMemEyTHRneFdVSkxISTVwMVFfbW1RR29xY0NxYzBGdEFJYTlGMmtPUlp3ZFc4SUVkR3ZuM0ExcEJCcmFxSmFTOU5HLVgwNVlaQ3pYSmhJOUpOemwteldvZVFUdmx0?oc=5"
+  },
+  {
+   "kind": "publication",
+   "person": "philippe",
+   "title": "Characterizing Environmental Surveillance Sites in Nigeria and Their Sensitivity to Detect Poliovirus and Other Enteroviruses",
+   "date": "2020-04-09",
+   "type": "article",
+   "source": "The Journal of Infectious Diseases",
+   "url": "https://doi.org/10.1093/infdis/jiaa175"
+  },
+  {
+   "kind": "publication",
+   "person": "others",
+   "title": "Experimental Investigation of 137Cs aging in soil",
+   "date": "2019-12-05",
+   "type": "article",
+   "source": "HNPS Advances in Nuclear Physics",
+   "url": "https://doi.org/10.12681/hnps.2391",
+   "who": "E. Veltsos"
+  },
+  {
+   "kind": "publication",
+   "person": "others",
+   "title": "Août",
+   "date": "2019-01-09",
+   "type": "article",
+   "source": "Po&sie",
+   "url": "https://doi.org/10.3917/poesi.165.0105",
+   "who": "Georges Veltsos"
+  },
+  {
+   "kind": "publication",
+   "person": "chris",
+   "title": "How Faculty Use Social Media to Meet Article 22 Requirements",
+   "date": "2019-01-01",
+   "type": "article",
+   "source": "Cornerstone (Minnesota State University, Mankato)",
+   "url": "https://cornerstone.lib.mnsu.edu/lib_services_fac_pubs/166"
+  },
+  {
+   "kind": "publication",
+   "person": "chris",
+   "title": "2019 Scholars at Work Conference Program",
+   "date": "2019-01-01",
+   "type": "conference paper",
+   "source": "Cornerstone (Minnesota State University, Mankato)",
+   "url": "https://cornerstone.lib.mnsu.edu/scholarsatwork-conference/2019/program/1"
+  },
+  {
+   "kind": "publication",
+   "person": "jennifer",
+   "title": "Stranger Danger: The Challenges of Changing an Academic Visual Identity",
+   "date": "2019-01-01",
+   "type": "conference paper",
+   "source": "Cornerstone (Minnesota State University, Mankato)",
+   "url": "https://cornerstone.lib.mnsu.edu/scholarsatwork-conference/2019/concurrent07/1"
+  },
+  {
+   "kind": "publication",
+   "person": "others",
+   "title": "A Holistic Approach to Assessment of Population Exposure to Radiation: Challenges and Initiatives of a Regulatory Authority",
+   "date": "2018-08-24",
+   "type": "article",
+   "source": "Health Physics",
+   "url": "https://doi.org/10.1097/hp.0000000000000912",
+   "who": "C. Veltsos"
+  },
+  {
+   "kind": "news",
+   "person": "paris",
+   "title": "Mating system manipulation and the evolution of sex-biased gene expression in Drosophila",
+   "date": "2017-12-12",
+   "source": "Nature",
+   "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBncXZGYl82TndQU3c2R2xpTUZKOVVDeDVIVW90UGtlN3NNeHUyWEoxdHZ1UHlIOFl2a3dCbzRqVGdGZUs2T3MxTWRrS0ozWXdNS1VjbHlkYzZFNmZ4NGVj?oc=5"
+  },
+  {
+   "kind": "publication",
+   "person": "jennifer",
+   "title": "Gamification in the Business Communication Course",
+   "date": "2017-01-13",
+   "type": "article",
+   "source": "Business and Professional Communication Quarterly",
+   "url": "https://doi.org/10.1177/2329490616676576"
+  },
+  {
+   "kind": "news",
+   "person": "others",
+   "title": "Jared Veltsos - American Wave Machines unveils new wave pool - X Games",
+   "date": "2016-09-13",
+   "source": "ESPN",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVXh3ZzN1enc2LUZRcllsUVVheUFHZUpoZktmdEoxLWtCcUZKUzJvMHQyeEdVZ1g0UXN4QjVtak5CS254YkxqamNncHh4NXFTdkZ3SFlodUthTi1kVjFGNzU1Vy1qZUZ1T3ZndENjY3BXaDRZWkJLVWZqNGxNNjJIeGJEeFJhNllFVTdzOEQ4cGxWcHJhODdRRDUyVmd6X3MyalAwLVpSMU5EVmZ5djRzNVhqb1E1ZjU0Mmxfd3F3?oc=5"
+  },
+  {
+   "kind": "publication",
+   "person": "jennifer",
+   "title": "Evaluation and continuous improvement in a multidisciplinary S-STEM program focusing on professional skills, goals & mentoring",
+   "date": "2015-10-01",
+   "type": "conference paper",
+   "source": "IEEE Frontiers in Education Conference (FIE)",
+   "url": "https://doi.org/10.1109/fie.2015.7344343"
+  },
+  {
+   "kind": "publication",
+   "person": "jennifer",
+   "title": "Continuous Improvement in an NSF S-STEM Program",
+   "date": "2015-07-08",
+   "type": "conference paper",
+   "source": "ASEE Annual Conference & Exposition",
+   "url": "https://doi.org/10.18260/p.23742"
+  },
+  {
+   "kind": "publication",
+   "person": "jennifer",
+   "title": "A Backchannel Goes Public: Imaging a Rhetorically Driven Professional Communication Home",
+   "date": "2014-01-01",
+   "type": "article",
+   "source": "",
+   "url": "https://works.bepress.com/matthew_sharp/12/"
+  },
+  {
+   "kind": "news",
+   "person": "others",
+   "title": "Party like there's no tomorrow -- seriously | Local News",
+   "date": "2012-12-11",
+   "source": "Eagle-Tribune",
+   "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPNDNBVkJERGgtdXl2U0k2RU5NMnNhcmw2aUhoZUVjVWFDbmZYTDdQei15NWl6aVZnazFmZk90Sy1FSld4S3o3WXVLMjQyQTdPdUVRcnl2N0xlVm1SRWwtZEh1c3llVWM0WEl3a3l6SnFkZHc3NmJKdlQ0QUdWaEk3Tk9QRkt2WS1XeHQ3ZGF3V2k1UEpJemZBeWF3Q1o1M25lckZxeHUyV3hLYXFzaEFCQ0hyeU5YNTlvMkNmQ0NZMk5mRnZ6NmxxbjRHYUJDaWswLXVB?oc=5"
+  },
+  {
+   "kind": "publication",
+   "person": "others",
+   "title": "Se dévastant",
+   "date": "2011-06-08",
+   "type": "article",
+   "source": "Po&sie",
+   "url": "https://doi.org/10.3917/poesi.135.0075",
+   "who": "Giorgos Veltsos"
+  },
+  {
+   "kind": "publication",
+   "person": "chris",
+   "title": "Mitigating the Blended Threat: Protecting Data and Educating Users",
+   "date": "2011-05-31",
+   "type": "book chapter",
+   "source": "IGI Global eBooks",
+   "url": "https://doi.org/10.4018/978-1-60960-777-7.ch002"
+  },
+  {
+   "kind": "publication",
+   "person": "chris",
+   "title": "Teaching Responsibly With Technology-Mediated Communication",
+   "date": "2010-11-22",
+   "type": "article",
+   "source": "Business Communication Quarterly",
+   "url": "https://doi.org/10.1177/1080569910385397"
+  },
+  {
+   "kind": "publication",
+   "person": "others",
+   "title": "Trois poèmes",
+   "date": "2009-12-20",
+   "type": "article",
+   "source": "Po&sie",
+   "url": "https://doi.org/10.3917/poesi.128.0056",
+   "who": "Georges Veltsos"
+  },
+  {
+   "kind": "news",
+   "person": "others",
+   "title": "Hampton Beach lifeguards hope for riptide awareness",
+   "date": "2006-07-11",
+   "source": "Foster's Daily Democrat",
+   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOT2k5OFhNVFAxSmRpaHRQNmh5d0ZNS3NVRG9PUVJTVVVTUm1jbXFYbkxVQXJfUVQ3Q0ZpZU5SbndQc0NYdlRITWZzXy1RdzBMVnJQUklYR0w0ZWZ1NTlOV2c1OTJ5Unh1YmF0ZV9wWVZsdUVmR0U0aG9xUU5kWlhMdlNuSjdjQmRNOWlnemhzTnE1VjN5aW1F?oc=5"
+  },
+  {
+   "kind": "publication",
+   "person": "others",
+   "title": "Quatre poèmes",
+   "date": "2006-01-01",
+   "type": "article",
+   "source": "Po&sie",
+   "url": "https://doi.org/10.3917/poesi.114.0083",
+   "who": "Georges Veltsos"
+  }
+ ]
+}
