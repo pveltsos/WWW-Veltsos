@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veltsos</title>
-<meta name="claude:search" content="A single-page family website for the Veltsos name. The name is set as seven letter tiles, each paired with its Greek letter, over a night-blue animated globe where arcs travel from Thessaloniki in Greece to Switzerland, France, Germany, Egypt, Louisiana and Minnesota, each flag lights up, and other countries where the name is recorded show as dots. Below are figures with a km or miles switch, the name's spelling with a flipping Veltsos to Veltsou fun fact, a filterable feed of news and publications, and a contact section. Heritage or genealogy landing page.">
+<meta name="claude:search" content="A single-page family website for the Veltsos name. The name is set as seven letter tiles, each paired with its Greek letter, over a night-blue animated globe where arcs travel from Thessaloniki in Greece to Egypt, Switzerland, France, Louisiana, Minnesota and Germany, each flag lights up, and other countries where the name is recorded show as dots. Below are figures with a km or miles switch, the name's spelling with a flipping Veltsos to Veltsou fun fact, a filterable feed of news and publications, and a contact section. Heritage or genealogy landing page.">
 <meta name="description" content="The Veltsos family name: from Greece across Europe, to Egypt and to America.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -177,7 +177,7 @@ footer a{color:#cfdcf5}
     <span class="l" style="--i:5" aria-hidden="true"><b>O</b><i>ο</i></span>
     <span class="l" style="--i:6" aria-hidden="true"><b>S</b><i>ς</i></span>
   </h1>
-  <p class="sub">One family name, carried from Greece across Europe, to Egypt and to America.</p>
+  <p class="sub">One family name, carried from Greece to Egypt, across Europe and to America.</p>
   <div class="stage">
     <div>
       <ul class="stops" id="stops"></ul>
@@ -185,7 +185,7 @@ footer a{color:#cfdcf5}
       <p class="also" id="also" hidden><i></i><span></span></p>
       <div class="units" role="group" aria-label="Distance unit"><button type="button" data-u="km" aria-pressed="true">km</button><button type="button" data-u="mi" aria-pressed="false">miles</button></div>
     </div>
-    <div class="globe"><canvas id="globe" role="img" aria-label="Globe with arcs from Greece to Switzerland, France, Germany, Egypt, Louisiana and Minnesota"></canvas></div>
+    <div class="globe"><canvas id="globe" role="img" aria-label="Globe with arcs from Thessaloniki to Egypt, Switzerland, France, Louisiana, Minnesota and Germany"></canvas></div>
   </div>
 </header>
 
@@ -220,9 +220,10 @@ footer a{color:#cfdcf5}
       <h3>How it travelled</h3>
       <ul class="notes">
         <li><b>Greece.</b> Our family's story begins in Thessaloniki. The stress falls on the first syllable: VEL-tsos.</li>
-        <li><b>Switzerland, France and Germany.</b> Branches across Europe.</li>
         <li><b>Egypt.</b> A branch across the Mediterranean.</li>
+        <li><b>Switzerland and France.</b> Branches across Europe.</li>
         <li><b>Louisiana and Minnesota.</b> Across the Atlantic, in the American South and the Upper Midwest.</li>
+        <li><b>Germany.</b> A branch back in Europe.</li>
         <li id="beyond" hidden></li>
       </ul>
       <p class="small" style="margin-top:16px">The full history of the name from the original veltsos.com page will be added here.</p>
@@ -291,12 +292,12 @@ const dist = (a, b) => d3.geoDistance(a, b) * (unit === 'km' ? 6371 : 3958.8);
 const round = (v, step) => (Math.round(v / step) * step).toLocaleString('en-US');
 const STOPS = [
   {id: 'gr', name: 'Greece', note: 'Thessaloniki, where the family begins', at: ORIGIN, flag: 'gr'},
+  {id: 'eg', name: 'Egypt', note: 'Across the Mediterranean', at: [31.2, 30.0], flag: 'eg'},
   {id: 'ch', name: 'Switzerland', note: 'Across Europe', at: [8.2, 46.8], flag: 'ch'},
   {id: 'fr', name: 'France', note: 'Across Europe', at: [2.4, 46.6], flag: 'fr'},
-  {id: 'de', name: 'Germany', note: 'Across Europe', at: [10.4, 51.1], flag: 'de'},
-  {id: 'eg', name: 'Egypt', note: 'Across the Mediterranean', at: [31.2, 30.0], flag: 'eg'},
   {id: 'la', name: 'Louisiana', note: 'United States', at: [-91.9, 30.9], flag: 'us'},
   {id: 'mn', name: 'Minnesota', note: 'United States', at: [-94.3, 46.3], flag: 'us'},
+  {id: 'de', name: 'Germany', note: 'Across Europe', at: [10.4, 51.1], flag: 'de'},
 ];
 const km = s => round(dist(ORIGIN, s.at), 10) + ' ' + (unit === 'km' ? 'km' : 'mi');
 $('stops').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-i="${i}"><img src="${FLAGS[s.flag]}" alt=""><span><b>${esc(s.name)}</b><small>${esc(s.note)}</small></span><span class="km">${i ? km(s) : 'Origin'}</span></button></li>`).join('');
@@ -446,7 +447,7 @@ const far = () => [...STOPS].sort((a, b) => dist(ORIGIN, b.at) - dist(ORIGIN, a.
 function renderFigs() {
 const f0 = far();
 const figs = [
-  {n: '6', t: 'Family countries', s: '', flags: ['gr', 'ch', 'fr', 'de', 'eg', 'us']},
+  {n: '6', t: 'Family countries', s: '', flags: ['gr', 'eg', 'ch', 'fr', 'us', 'de']},
   {n: String(OTHER.length), t: 'More countries', s: OTHER.length ? `Where others named Veltsos are recorded: ${list(OTHER)}` : 'None recorded yet'},
   {n: '3', t: 'Continents', s: 'Europe, Africa and North America'},
   {n: round(dist(ORIGIN, f0.at), 100), t: unit === 'km' ? 'Kilometres' : 'Miles', s: `From Thessaloniki to ${f0.name}, the longest arc on the globe`},

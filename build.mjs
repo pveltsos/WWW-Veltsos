@@ -21,10 +21,15 @@ const FAMILY_COUNTRIES = ['GR', 'CH', 'FR', 'DE', 'EG', 'US'];
 const MANUAL_PLACES = [];
 const MAX_PER_PERSON = 8, MAX_NEWS = 12, MAX_OTHERS = 6;
 
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+// Retries rate limits (429) and server errors with a growing pause
 const get = async (url, as = 'json') => {
-  const r = await fetch(url, { headers: { 'User-Agent': 'veltsos-site-build/1.0' } });
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
-  return as === 'json' ? r.json() : r.text();
+  for (let attempt = 0; ; attempt++) {
+    const r = await fetch(url, { headers: { 'User-Agent': 'veltsos-site-build/1.0' } });
+    if (r.ok) return as === 'json' ? r.json() : r.text();
+    if (attempt < 3 && (r.status === 429 || r.status >= 500)) { await sleep(4000 * (attempt + 1)); continue; }
+    throw new Error(`${r.status} ${url}`);
+  }
 };
 const decode = s => s.replace(/<!\[CDATA\[|\]\]>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").trim();
@@ -82,8 +87,12 @@ const work = (w, person) => ({
 
 async function news() {
   const seen = new Set(), out = [];
+  let failed = 0;
   for (const q of NEWS_QUERIES) {
-    const xml = await get(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`, 'text');
+    let xml;
+    try { xml = await get(`https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-US&gl=US&ceid=US:en`, 'text'); }
+    catch (e) { failed++; console.warn(`news: skipped ${q} (${e.message})`); continue; }
+    await sleep(1500);
     for (const it of xml.split('<item>').slice(1)) {
       const raw = tag(it, 'title'), source = tag(it, 'source');
       const title = source && raw.endsWith(' - ' + source) ? raw.slice(0, -(source.length + 3)) : raw;
@@ -93,6 +102,7 @@ async function news() {
       out.push({ kind: 'news', person, title, date: day(tag(it, 'pubDate')), source, url: tag(it, 'link') });
     }
   }
+  if (failed === NEWS_QUERIES.length) throw new Error('Google News refused every query');
   return out.sort((a, b) => b.date.localeCompare(a.date)).slice(0, MAX_NEWS);
 }
 
@@ -103,7 +113,17 @@ let feed;
 if (OFFLINE) {
   feed = JSON.parse(await readFile('data/feed.json', 'utf8'));
 } else {
-  const [pub, nw] = await Promise.all([publications(), news()]);
+  // A source that fails keeps its items from the last successful build, so the site always deploys
+  let prev = { items: [], stats: {}, places: [] };
+  try { prev = JSON.parse(await readFile('data/feed.json', 'utf8')); } catch {}
+  const pub = await publications().catch(e => {
+    console.warn(`publications: kept previous (${e.message})`);
+    return { items: prev.items.filter(x => x.kind === 'publication'), stats: prev.stats, places: prev.places || [] };
+  });
+  const nw = await news().catch(e => {
+    console.warn(`news: kept previous (${e.message})`);
+    return prev.items.filter(x => x.kind === 'news');
+  });
   let manual = [];
   try { manual = JSON.parse(await readFile('data/manual.json', 'utf8')); } catch {}
   const items = [...manual, ...pub.items, ...nw]
