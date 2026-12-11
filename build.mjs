@@ -15,6 +15,10 @@ const PEOPLE = [
 ];
 const NEWS_QUERIES = ['"Veltsos"', ...PEOPLE.map(p => `"${p.full}"`)];
 const SKIP_NEWS = /obituar|funeral|memorial|passed away|in loving memory/i; // other families' obituaries are noise
+// Countries already shown with a flag on the globe; other countries where people named Veltsos are recorded become plain dots.
+const FAMILY_COUNTRIES = ['GR', 'CH', 'FR', 'DE', 'EG', 'US'];
+// Known people named Veltsos who are not in OpenAlex: { country: 'CA', lat: 45.5, lng: -73.6, label: 'Montreal' }
+const MANUAL_PLACES = [];
 const MAX_PER_PERSON = 8, MAX_NEWS = 12, MAX_OTHERS = 6;
 
 const get = async (url, as = 'json') => {
@@ -39,7 +43,7 @@ async function publications() {
     }
   }
   // Other people named Veltsos in the index
-  const a = await get('https://api.openalex.org/authors?search=veltsos&per-page=50&select=id,display_name,works_count');
+  const a = await get('https://api.openalex.org/authors?search=veltsos&per-page=50&select=id,display_name,works_count,last_known_institutions,affiliations');
   const others = a.results.filter(x => !known.has(x.id.split('/').pop()) && /veltsos/i.test(x.display_name.normalize('NFD').replace(/\p{M}/gu, '')));
   if (others.length) {
     const ids = others.map(x => x.id.split('/').pop()).join('|');
@@ -50,12 +54,24 @@ async function publications() {
       out.push({ ...work(w, 'others'), who: au?.author?.display_name || 'Veltsos' });
     }
   }
+  // Institutions of everyone named Veltsos, current and past, outside the family countries
+  const veltsos = a.results.filter(x => /veltsos/i.test(x.display_name.normalize('NFD').replace(/\p{M}/gu, '')));
+  const inst = new Map();
+  for (const x of veltsos) for (const i of [...(x.last_known_institutions || []), ...(x.affiliations || []).map(f => f.institution)])
+    if (i?.country_code && !FAMILY_COUNTRIES.includes(i.country_code)) inst.set(i.id.split('/').pop(), i.country_code);
+  let places = [];
+  if (inst.size) {
+    const g = await get(`https://api.openalex.org/institutions?filter=openalex_id:${[...inst.keys()].join('|')}&per-page=50&select=id,display_name,country_code,geo`);
+    places = g.results.filter(i => i.geo?.latitude != null).map(i => ({ country: i.country_code, lat: i.geo.latitude, lng: i.geo.longitude, label: i.geo.city || i.display_name }));
+  }
+  places = [...places, ...MANUAL_PLACES].filter((p, i, all) => all.findIndex(q => q.label === p.label) === i);
   const stats = {
+    otherCountries: [...new Set(places.map(p => p.country))].sort(),
     authors: a.results.filter(x => /veltsos/i.test(x.display_name.normalize('NFD').replace(/\p{M}/gu, ''))).length,
     works: a.results.reduce((s, x) => s + (x.works_count || 0), 0),
     variants: [...new Set(a.results.map(x => x.display_name.split(' ').pop()))],
   };
-  return { items: out, stats };
+  return { items: out, stats, places };
 }
 const work = (w, person) => ({
   kind: 'publication', person, title: decode(w.title || 'Untitled'), date: w.publication_date,
@@ -93,7 +109,7 @@ if (OFFLINE) {
   const items = [...manual, ...pub.items, ...nw]
     .filter((x, i, a) => a.findIndex(y => key(y.title) === key(x.title)) === i)
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
-  feed = { updated: day(Date.now()), people: PEOPLE.map(({ key, name, full }) => ({ key, name, full })), stats: pub.stats, items };
+  feed = { updated: day(Date.now()), people: PEOPLE.map(({ key, name, full }) => ({ key, name, full })), stats: pub.stats, places: pub.places, items };
   await writeFile('data/feed.json', JSON.stringify(feed, null, 1));
   console.log(`feed: ${items.length} items (${pub.items.length} publications, ${nw.length} news, ${manual.length} manual)`);
 }

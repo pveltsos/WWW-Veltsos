@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "people": [
   {
    "key": "chris",
@@ -23,6 +23,12 @@
   }
  ],
  "stats": {
+  "otherCountries": [
+   "AT",
+   "BE",
+   "GB",
+   "IT"
+  ],
   "authors": 12,
   "works": 97,
   "variants": [
@@ -30,6 +36,44 @@
    "Véltsos"
   ]
  },
+ "places": [
+  {
+   "country": "GB",
+   "lat": 53.41058,
+   "lng": -2.97794,
+   "label": "Liverpool"
+  },
+  {
+   "country": "GB",
+   "lat": 51.50853,
+   "lng": -0.12574,
+   "label": "London"
+  },
+  {
+   "country": "BE",
+   "lat": 50.85045,
+   "lng": 4.34878,
+   "label": "Brussels"
+  },
+  {
+   "country": "GB",
+   "lat": 56.33871,
+   "lng": -2.79902,
+   "label": "St Andrews"
+  },
+  {
+   "country": "AT",
+   "lat": 48.20849,
+   "lng": 16.37208,
+   "label": "Vienna"
+  },
+  {
+   "country": "IT",
+   "lat": 45.7030143737793,
+   "lng": 13.717889785766602,
+   "label": "Trieste"
+  }
+ ],
  "items": [
   {
    "kind": "publication",
@@ -238,14 +282,6 @@
    "type": "article",
    "source": "Business and Professional Communication Quarterly",
    "url": "https://doi.org/10.1177/2329490616676576"
-  },
-  {
-   "kind": "news",
-   "person": "others",
-   "title": "Jared Veltsos - American Wave Machines unveils new wave pool - X Games",
-   "date": "2016-09-13",
-   "source": "ESPN",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVXh3ZzN1enc2LUZRcllsUVVheUFHZUpoZktmdEoxLWtCcUZKUzJvMHQyeEdVZ1g0UXN4QjVtak5CS254YkxqamNncHh4NXFTdkZ3SFlodUthTi1kVjFGNzU1Vy1qZUZ1T3ZndENjY3BXaDRZWkJLVWZqNGxNNjJIeGJEeFJhNllFVTdzOEQ4cGxWcHJhODdRRDUyVmd6X3MyalAwLVpSMU5EVmZ5djRzNVhqb1E1ZjU0Mmxfd3F3?oc=5"
   },
   {
    "kind": "publication",

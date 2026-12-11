@@ -19,6 +19,10 @@ Behind a corporate proxy, run with `NODE_USE_ENV_PROXY=1` (Node 22.21+).
 - Hand-picked items: `data/manual.json`, an array of
   `{"kind":"news","person":"chris","title":"…","date":"2026-05-01","source":"…","url":"https://…"}`.
 - News headlines mentioning obituaries or funerals are skipped (they are other families' notices).
+- Dots on the globe: institutions (from OpenAlex) of anyone named Veltsos outside the six family countries
+  (`FAMILY_COUNTRIES` in `build.mjs`). Add people not in OpenAlex to `MANUAL_PLACES`.
+- Translation: the GTranslate flag widget (EN default; FR, EL, AR, DE), configured in `window.gtranslateSettings`
+  near the end of `src/index.html`. Mark text that must stay as written with `class="notranslate" translate="no"`.
 
 ## Refresh
 

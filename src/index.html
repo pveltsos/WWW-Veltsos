@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veltsos</title>
-<meta name="claude:search" content="A single-page family website for the Veltsos name. The name is set as seven letter tiles, each paired with its Greek letter, over a night-blue animated globe where arcs travel from Greece to Switzerland, France, Germany, Egypt, Louisiana and Minnesota and each country's flag lights up. Below are figures about the name, its spelling, a filterable feed of news and publications, and a contact section. Heritage or genealogy landing page.">
+<meta name="claude:search" content="A single-page family website for the Veltsos name. The name is set as seven letter tiles, each paired with its Greek letter, over a night-blue animated globe where arcs travel from Thessaloniki in Greece to Switzerland, France, Germany, Egypt, Louisiana and Minnesota, each flag lights up, and other countries where the name is recorded show as dots. Below are figures with a km or miles switch, the name's spelling with a flipping Veltsos to Veltsou fun fact, a filterable feed of news and publications, and a contact section. Heritage or genealogy landing page.">
 <meta name="description" content="The Veltsos family name: from Greece across Europe, to Egypt and to America.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,10 +35,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* hero: one fixed night palette */
 .hero{background:radial-gradient(120% 80% at 70% 70%,#0c4aa0 0%,#08306e 38%,#051c45 75%,#04142f 100%);color:#f2f6ff;position:relative}
-.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding:18px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:0 auto}
+.hero{padding-top:68px}
+.hdr{position:fixed;inset:0 0 auto;z-index:20;transition:background-color .3s,box-shadow .3s}
+.hdr.solid,.hdr.open{background:rgba(4,20,47,.94);box-shadow:0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.top{display:flex;align-items:center;gap:8px 24px;height:68px;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.top nav{margin-left:auto}
+.progress{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#ef7a50;transform-origin:0 50%;transform:scaleX(0)}
+.gtranslate_wrapper{display:flex;gap:6px;align-items:center}
+.gtranslate_wrapper a{display:inline-flex;padding:4px;border-radius:4px;opacity:.75;transition:opacity .2s}
+.gtranslate_wrapper a:hover,.gtranslate_wrapper a.gt-current-lang{opacity:1}
+.gtranslate_wrapper img{width:24px;height:auto;display:block;border-radius:2px}
+.burger{display:none;width:44px;height:44px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:none;padding:0;place-items:center}
+.burger span{display:block;width:18px;height:2px;background:#fff;box-shadow:0 -6px #fff,0 6px #fff;transition:transform .25s,box-shadow .25s}
+.hdr.open .burger span{transform:rotate(45deg);box-shadow:none}
+.hdr.open .burger span::after{content:"";display:block;width:18px;height:2px;background:#fff;transform:rotate(-90deg)}
+/* Google Translate leaves a banner and hover tooltips; keep the page clean */
+body{top:0!important}
+.goog-te-banner-frame,.VIpgJd-ZVi9od-ORHb-OEVmcd,#goog-gt-tt,.goog-te-balloon-frame,.VIpgJd-ZVi9od-aZ2wEe-wOHMyf{display:none!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+html.translated-rtl body{direction:rtl}
+html.translated-rtl .stops button,html.translated-rtl .feed li{text-align:right}
 .mark{font:400 22px "GFS Didot",Georgia,serif;color:#fff;text-decoration:none;letter-spacing:.02em}
 .top nav{display:flex;flex-wrap:wrap;gap:4px 22px}
-.top nav a{color:#cfdcf5;text-decoration:none;font-size:15px;padding:10px 0}
+.top nav a{color:#cfdcf5;text-decoration:none;font-size:15px;padding:10px 0;display:inline-block}
 .top nav a:hover{color:#fff;text-decoration:underline}
 .name{display:flex;justify-content:center;gap:clamp(4px,1.1vw,14px);margin:clamp(20px,4vw,44px) 0 6px;padding:0 max(5vw,16px)}
 .l{display:grid;justify-items:center;width:clamp(42px,10.5vw,128px);padding:clamp(6px,1vw,14px) 0 clamp(6px,.8vw,10px);border:1px solid rgba(255,255,255,.18);border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i)*110ms)}
@@ -47,7 +66,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .sub{text-align:center;color:#cfdcf5;font-size:clamp(16px,1.6vw,19px);margin:14px auto 0;padding:0 16px;max-width:none}
 .stage{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:center;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px) clamp(28px,4vw,48px)}
-.globe{position:relative;height:max(360px,min(48vw,600px,calc(100svh - 380px)));touch-action:pan-y;cursor:grab}
+.globe{position:relative;height:clamp(360px,52vw,900px);touch-action:pan-y;cursor:grab}
 .globe canvas{position:absolute;inset:0;width:100%;height:100%}
 .stops{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .stops button{display:grid;grid-template-columns:34px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;min-height:48px;padding:7px 12px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(4,20,47,.45);text-align:left;color:#dfe9fb;transition:background .3s,border-color .3s,opacity .3s;opacity:.55}
@@ -58,6 +77,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .stops small{display:block;font-size:13px;color:#a9bfe3}
 .stops .km{font-size:13px;color:#a9bfe3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .hint{font-size:13px;color:#a9bfe3;margin:10px 2px 0}
+.also{display:flex;gap:10px;align-items:baseline;font-size:13.5px;color:#cfdcf5;margin:12px 2px 0}
+.also i{flex:none;width:8px;height:8px;border-radius:50%;background:#dfe9fb;box-shadow:0 0 0 3px rgba(223,233,251,.18);transform:translateY(-1px)}
+.units{display:inline-flex;margin:12px 2px 0;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:3px}
+.units button{min-height:38px;min-width:52px;padding:0 14px;border:0;border-radius:999px;background:none;color:#cfdcf5;font-size:14px}
+.units button[aria-pressed=true]{background:#fff;color:#062a66;font-weight:700}
+@media(min-width:1200px){.stage{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}
 
 /* numbers */
 .figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:28px}
@@ -78,6 +103,25 @@ button{font:inherit;color:inherit;cursor:pointer}
 .map small{font-size:13px;color:var(--mute)}
 .notes{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .notes li{padding-left:16px;border-left:2px solid var(--line)}
+.fact{margin-top:28px;padding:22px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.fact p{margin:6px 0 14px}
+.ft{display:flex;gap:5px;margin:22px 0 14px}
+.ft>span,.ft .face{display:grid;justify-items:center;width:clamp(36px,5vw,52px);padding:8px 0 6px;border-radius:6px;background:#062a66;color:#fff}
+.ft>span.card{background:none;padding:0;display:block}
+.ft b{font:400 clamp(26px,3.4vw,36px)/1 "GFS Didot",Georgia,serif}
+.ft i{font:400 15px/1.3 "GFS Didot",Georgia,serif;font-style:normal;color:#9fc3ff}
+.ft .card{position:relative;perspective:500px;cursor:pointer}
+.ft .inner{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.34,1.56,.64,1)}
+.ft .face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ft .face.back{transform:rotateY(180deg);background:#c4481f}
+.ft .face.back i{color:#ffd9c9}
+.ft .card.her .inner{transform:rotateY(180deg)}
+.ft .pop{position:absolute;left:50%;top:-20px;translate:-50% 0;font-size:14px;font-weight:700;color:var(--accent);opacity:0;white-space:nowrap}
+.ft .card.her .pop{animation:pop 1.3s ease-out}
+@keyframes pop{0%{opacity:0;transform:translateY(8px)}30%{opacity:1;transform:translateY(-4px)}100%{opacity:0;transform:translateY(-20px)}}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:none;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--blue);color:light-dark(#fff,#071630);font-weight:700}
 
 /* latest */
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center;margin:22px 0 8px}
@@ -108,17 +152,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 2
 footer a{color:#cfdcf5}
 
 @media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}.stage .globe{order:-1}.stops{grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}.stops li:first-child{grid-column:1/-1}.two{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.top nav{gap:2px 16px}.feed li{grid-template-columns:minmax(0,1fr)}.contact .wrap{grid-template-columns:minmax(0,1fr)}.map{gap:3px}}
-@media(prefers-reduced-motion:reduce){.l{animation:none}html{scroll-behavior:auto}}
+@media(max-width:760px){.burger{display:grid}.top nav{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;margin:0;padding:6px max(5vw,16px) 14px;background:#04142f;box-shadow:0 12px 24px rgba(0,0,0,.35)}.hdr.open .top nav{display:flex}.top nav a{padding:13px 0;font-size:18px;border-bottom:1px solid rgba(255,255,255,.08)}.gtranslate_wrapper{margin-left:auto}.gtranslate_wrapper img{width:22px}}
+@media(max-width:600px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.feed li{grid-template-columns:minmax(0,1fr)}.contact .wrap{grid-template-columns:minmax(0,1fr)}.map{gap:3px}}
+@media(prefers-reduced-motion:reduce){.l{animation:none}html{scroll-behavior:auto}.ft .inner{transition:none}.ft .card.her .pop{animation:none}}
 </style>
 </head>
 <body>
 <header class="hero" id="journey">
-  <div class="top">
-    <a class="mark" href="#journey">Veltsos</a>
-    <nav aria-label="Sections"><a href="#numbers">Numbers</a><a href="#name">The name</a><a href="#latest">Latest</a><a href="#contact">Contact</a></nav>
+  <div class="hdr" id="hdr">
+    <div class="top">
+      <a class="mark notranslate" translate="no" href="#journey">Veltsos</a>
+      <nav aria-label="Sections" id="nav"><a href="#numbers">Numbers</a><a href="#name">The name</a><a href="#latest">Latest</a><a href="#contact">Contact</a></nav>
+      <div class="gtranslate_wrapper" aria-label="Language"></div>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+    </div>
+    <div class="progress" id="progress"></div>
   </div>
-  <h1 class="name" aria-label="Veltsos, in Greek Βέλτσος">
+  <h1 class="name notranslate" translate="no" aria-label="Veltsos, in Greek Βέλτσος">
     <span class="l" style="--i:0" aria-hidden="true"><b>V</b><i>Β</i></span>
     <span class="l" style="--i:1" aria-hidden="true"><b>E</b><i>έ</i></span>
     <span class="l" style="--i:2" aria-hidden="true"><b>L</b><i>λ</i></span>
@@ -132,6 +182,8 @@ footer a{color:#cfdcf5}
     <div>
       <ul class="stops" id="stops"></ul>
       <p class="hint">Choose a place, or drag the globe.</p>
+      <p class="also" id="also" hidden><i></i><span></span></p>
+      <div class="units" role="group" aria-label="Distance unit"><button type="button" data-u="km" aria-pressed="true">km</button><button type="button" data-u="mi" aria-pressed="false">miles</button></div>
     </div>
     <div class="globe"><canvas id="globe" role="img" aria-label="Globe with arcs from Greece to Switzerland, France, Germany, Egypt, Louisiana and Minnesota"></canvas></div>
   </div>
@@ -141,7 +193,7 @@ footer a{color:#cfdcf5}
 <section class="band" id="numbers">
   <div class="wrap">
     <h2>The numbers</h2>
-    <p class="lead">Seven letters, six countries, three continents, and a name that has found its way into scholarship from evolutionary biology to rhetoric.</p>
+    <p class="lead">Seven letters, six family countries and more beyond, three continents, and a name that has found its way into scholarship from evolutionary biology to rhetoric.</p>
     <div class="figs" id="figs"></div>
     <p class="small" id="figsrc" style="margin-top:12px"></p>
   </div>
@@ -152,16 +204,26 @@ footer a{color:#cfdcf5}
     <div>
       <h2>The name</h2>
       <p class="lead">Veltsos is the Latin-alphabet form of the Greek surname Βέλτσος. Each of its seven Greek letters maps to exactly one Latin letter.</p>
-      <div class="map" id="map"></div>
+      <div class="map notranslate" translate="no" id="map"></div>
       <p class="small">The modern Greek letter Β (víta) sounds like V, which is why the name begins with V and not B. The final σ takes its end-of-word form, ς.</p>
+      <div class="fact" id="fact">
+        <h3>Fun fact: Veltsos or Veltsou?</h3>
+        <p>In Greece, a woman carries the family name in the genitive, meaning "of Veltsos". Only the last letter changes: Veltsos becomes Veltsou, and Βέλτσος becomes Βέλτσου.</p>
+        <div class="ft notranslate" translate="no" aria-live="polite">
+          <span><b>V</b><i>Β</i></span><span><b>E</b><i>έ</i></span><span><b>L</b><i>λ</i></span><span><b>T</b><i>τ</i></span><span><b>S</b><i>σ</i></span><span><b>O</b><i>ο</i></span>
+          <span class="card" id="card" title="Flip"><span class="pop">-ου!</span><span class="inner"><span class="face"><b>S</b><i>ς</i></span><span class="face back"><b>U</b><i>υ</i></span></span></span>
+        </div>
+        <div class="seg" role="group" aria-label="Form of the name"><button type="button" data-f="his" aria-pressed="true">His name</button><button type="button" data-f="her" aria-pressed="false">Her name</button></div>
+      </div>
     </div>
     <div>
       <h3>How it travelled</h3>
       <ul class="notes">
-        <li><b>Greece.</b> The name begins here, with the stress on the first syllable: VEL-tsos.</li>
+        <li><b>Greece.</b> Our family's story begins in Thessaloniki. The stress falls on the first syllable: VEL-tsos.</li>
         <li><b>Switzerland, France and Germany.</b> Branches across Europe.</li>
         <li><b>Egypt.</b> A branch across the Mediterranean.</li>
         <li><b>Louisiana and Minnesota.</b> Across the Atlantic, in the American South and the Upper Midwest.</li>
+        <li id="beyond" hidden></li>
       </ul>
       <p class="small" style="margin-top:16px">The full history of the name from the original veltsos.com page will be added here.</p>
     </div>
@@ -187,14 +249,16 @@ footer a{color:#cfdcf5}
   <div class="wrap">
     <div>
       <h2>Get in touch</h2>
-      <p>Are you a Veltsos, or researching the name? Share your branch of the story, a publication to add, or a correction.</p>
-      <a class="mail" href="mailto:info@veltsos.com">info@veltsos.com</a>
+      <p>Are you a Veltsos or a Veltsou, or researching the name? Share your branch of the story, a publication to add, or a correction.</p>
+      <a class="mail notranslate" translate="no" href="mailto:info@veltsos.com">info@veltsos.com</a>
     </div>
     <button class="copy" id="copy" type="button">Copy address</button>
   </div>
 </section>
 <footer><div class="wrap"><span>© <span id="yr"></span> The Veltsos family</span><span>Publications from <a href="https://openalex.org">OpenAlex</a>, news from Google News</span></div></footer>
 
+<script>window.gtranslateSettings = {"default_language": "en", "languages": ["en", "fr", "el", "ar", "de"], "wrapper_selector": ".gtranslate_wrapper", "flag_size": 24, "flag_style": "2d", "detect_browser_language": false};</script>
+<script src="https://cdn.gtranslate.net/widgets/latest/flags.js" defer></script>
 <script id="feed-data" type="application/json">__FEED__</script>
 <script id="land-data" type="application/json">__LAND__</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -220,9 +284,13 @@ const FLAGS = {
 const IMG = Object.fromEntries(Object.entries(FLAGS).map(([k, src]) => { const im = new Image(); im.src = src; return [k, im]; }));
 
 /* ---------- places ---------- */
-const ORIGIN = [21.8, 39.6];
+const ORIGIN = [22.94, 40.64]; // Thessaloniki
+let unit = 'km';
+try { if (localStorage.getItem('v-unit') === 'mi') unit = 'mi'; } catch {}
+const dist = (a, b) => d3.geoDistance(a, b) * (unit === 'km' ? 6371 : 3958.8);
+const round = (v, step) => (Math.round(v / step) * step).toLocaleString('en-US');
 const STOPS = [
-  {id: 'gr', name: 'Greece', note: 'Where the name begins', at: ORIGIN, flag: 'gr'},
+  {id: 'gr', name: 'Greece', note: 'Thessaloniki, where the family begins', at: ORIGIN, flag: 'gr'},
   {id: 'ch', name: 'Switzerland', note: 'Across Europe', at: [8.2, 46.8], flag: 'ch'},
   {id: 'fr', name: 'France', note: 'Across Europe', at: [2.4, 46.6], flag: 'fr'},
   {id: 'de', name: 'Germany', note: 'Across Europe', at: [10.4, 51.1], flag: 'de'},
@@ -230,9 +298,19 @@ const STOPS = [
   {id: 'la', name: 'Louisiana', note: 'United States', at: [-91.9, 30.9], flag: 'us'},
   {id: 'mn', name: 'Minnesota', note: 'United States', at: [-94.3, 46.3], flag: 'us'},
 ];
-const km = s => Math.round(d3.geoDistance(ORIGIN, s.at) * 6371 / 10) * 10;
-$('stops').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-i="${i}"><img src="${FLAGS[s.flag]}" alt=""><span><b>${esc(s.name)}</b><small>${esc(s.note)}</small></span><span class="km">${i ? km(s).toLocaleString('en-US') + ' km' : 'Origin'}</span></button></li>`).join('');
+const km = s => round(dist(ORIGIN, s.at), 10) + ' ' + (unit === 'km' ? 'km' : 'mi');
+$('stops').innerHTML = STOPS.map((s, i) => `<li><button type="button" data-i="${i}"><img src="${FLAGS[s.flag]}" alt=""><span><b>${esc(s.name)}</b><small>${esc(s.note)}</small></span><span class="km">${i ? km(s) : 'Origin'}</span></button></li>`).join('');
 const btns = [...document.querySelectorAll('#stops button')];
+
+const FEED = JSON.parse($('feed-data').textContent);
+const PLACES = FEED.places || [];
+const cname = c => { try { return new Intl.DisplayNames(['en'], {type: 'region'}).of(c); } catch { return c; } };
+const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+const OTHER = (FEED.stats?.otherCountries || []).map(cname).sort();
+if (OTHER.length) {
+  $('also').hidden = false;
+  $('also').querySelector('span').textContent = `Also recorded in ${list(OTHER)}`;
+}
 
 /* ---------- globe ---------- */
 const LANDTOPO = JSON.parse($('land-data').textContent);
@@ -279,8 +357,15 @@ function draw() {
     ctx.beginPath(); path(line); ctx.strokeStyle = i === active ? 'rgba(239,122,80,.35)' : 'rgba(255,255,255,.18)'; ctx.lineWidth = 6; ctx.stroke();
     ctx.beginPath(); path(line); ctx.strokeStyle = i === active ? '#ffb08f' : 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.6; ctx.stroke();
   });
-  // pins and flags
+  // other places where the name is recorded: plain dots, no flag
   const center = proj.invert([cx, cy]);
+  for (const p of PLACES) {
+    if (d3.geoDistance([p.lng, p.lat], center) > 1.5) continue;
+    const [x, y] = proj([p.lng, p.lat]);
+    ctx.fillStyle = 'rgba(223,233,251,.22)'; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill();
+    ctx.fillStyle = '#dfe9fb'; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 7); ctx.fill();
+  }
+  // pins and flags
   STOPS.forEach((s, i) => {
     if (d3.geoDistance(s.at, center) > 1.5) return;
     const [x, y] = proj(s.at), on = lit[i];
@@ -297,8 +382,9 @@ function draw() {
     ctx.shadowBlur = 0; ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.strokeRect(fx + .5, fy + .5, fw - 1, fh - 1);
     if (big) {
       ctx.font = '500 15px Commissioner, sans-serif'; ctx.textBaseline = 'middle';
-      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(4,20,47,.85)'; ctx.strokeText(s.name, fx + fw + 8, fy + fh / 2);
-      ctx.fillStyle = '#fff'; ctx.fillText(s.name, fx + fw + 8, fy + fh / 2);
+      const label = btns[i].querySelector('b').textContent; // follows the translated page
+      ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(4,20,47,.85)'; ctx.strokeText(label, fx + fw + 8, fy + fh / 2);
+      ctx.fillStyle = '#fff'; ctx.fillText(label, fx + fw + 8, fy + fh / 2);
     }
   });
 }
@@ -355,20 +441,35 @@ if (!reduce) {
 document.fonts?.ready.then(draw);
 
 /* ---------- numbers ---------- */
-const FEED = JSON.parse($('feed-data').textContent);
 const st = FEED.stats || {};
-const far = Math.round(d3.geoDistance(ORIGIN, STOPS[6].at) * 6371 / 100) * 100;
+const far = () => [...STOPS].sort((a, b) => dist(ORIGIN, b.at) - dist(ORIGIN, a.at))[0];
+function renderFigs() {
+const f0 = far();
 const figs = [
-  {n: '6', t: 'Countries', s: '', flags: ['gr', 'ch', 'fr', 'de', 'eg', 'us']},
+  {n: '6', t: 'Family countries', s: '', flags: ['gr', 'ch', 'fr', 'de', 'eg', 'us']},
+  {n: String(OTHER.length), t: 'More countries', s: OTHER.length ? `Where others named Veltsos are recorded: ${list(OTHER)}` : 'None recorded yet'},
   {n: '3', t: 'Continents', s: 'Europe, Africa and North America'},
-  {n: far.toLocaleString('en-US'), t: 'Kilometres', s: 'From Greece to Minnesota, the longest arc on the globe'},
+  {n: round(dist(ORIGIN, f0.at), 100), t: unit === 'km' ? 'Kilometres' : 'Miles', s: `From Thessaloniki to ${f0.name}, the longest arc on the globe`},
   {n: st.authors ?? '–', t: 'Authors named Veltsos', s: 'In the OpenAlex index of research'},
   {n: st.works ?? '–', t: 'Scholarly works', s: 'Written by those authors'},
-  {n: '7', t: 'Letters', s: 'In both alphabets: Βέλτσος, Veltsos'},
 ];
 $('figs').innerHTML = figs.map(f => `<div class="fig1"><strong>${esc(f.n)}</strong><span>${esc(f.t)}</span>${f.flags ? `<div class="flags">${f.flags.map(k => `<img src="${FLAGS[k]}" alt="">`).join('')}</div>` : `<small>${esc(f.s)}</small>`}</div>`).join('');
+}
+renderFigs();
+if (OTHER.length) {
+  const b = $('beyond'); b.hidden = false;
+  b.innerHTML = `<b>And beyond.</b> People named Veltsos are also recorded in ${OTHER.length === 1 ? 'one more country' : OTHER.length + ' more countries'}: ${esc(list(OTHER))}. They appear as plain dots on the globe, bringing the total to ${6 + OTHER.length} countries.`;
+}
+function setUnit(u) {
+  unit = u; try { localStorage.setItem('v-unit', u); } catch {}
+  document.querySelectorAll('.units button').forEach(b => b.setAttribute('aria-pressed', b.dataset.u === u));
+  btns.forEach((b, i) => { if (i) b.querySelector('.km').textContent = km(STOPS[i]); });
+  renderFigs();
+}
+document.querySelector('.units').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setUnit(b.dataset.u); });
+setUnit(unit);
 const fmt = d => !d ? '' : d.endsWith('-01-01') ? d.slice(0, 4) : new Date(d + 'T12:00:00').toLocaleDateString('en-US', {year: 'numeric', month: 'short', day: 'numeric'});
-$('figsrc').textContent = `Research counts from OpenAlex, refreshed ${fmt(FEED.updated)}. Distances are measured from western Greece.`;
+$('figsrc').textContent = `Research counts from OpenAlex, refreshed ${fmt(FEED.updated)}. Distances are measured from Thessaloniki.`;
 
 /* ---------- name map ---------- */
 const PAIRS = [['Β', 'V', 'víta'], ['έ', 'E', 'épsilon'], ['λ', 'L', 'lámda'], ['τ', 'T', 'taf'], ['σ', 'S', 'sígma'], ['ο', 'O', 'ómikron'], ['ς', 'S', 'final sígma']];
@@ -397,6 +498,39 @@ $('more').addEventListener('click', () => { limit = 1e9; renderFeed(); });
 if (!PEOPLE.some(p => p.key === who)) who = 'all';
 renderChips(); renderFeed();
 $('updated').textContent = `Refreshed ${fmt(FEED.updated)} from OpenAlex and Google News. Updated each quarter.`;
+
+/* ---------- header: solid on scroll, reading progress, menu ---------- */
+const hdr = $('hdr'), bar = $('progress'), burger = $('burger');
+let ticking = false;
+function onScroll() {
+  ticking = false;
+  const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+  hdr.classList.toggle('solid', y > 40);
+}
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+addEventListener('resize', onScroll); onScroll();
+const menu = open => { hdr.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.addEventListener('click', () => menu(!hdr.classList.contains('open')));
+$('nav').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+
+/* ---------- fun fact: Veltsos / Veltsou ---------- */
+const card = $('card'), segs = [...document.querySelectorAll('.seg button')];
+let auto = null, stopped = false;
+const form = f => { card.classList.toggle('her', f === 'her'); segs.forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); };
+const pick = f => { stopped = true; clearInterval(auto); form(f); };
+segs.forEach(b => b.addEventListener('click', () => pick(b.dataset.f)));
+card.addEventListener('click', () => pick(card.classList.contains('her') ? 'his' : 'her'));
+if (!reduce) {
+  const fio = new IntersectionObserver(([e]) => {
+    clearInterval(auto);
+    if (stopped || !e.isIntersecting) return;
+    form('her');
+    auto = setInterval(() => form(card.classList.contains('her') ? 'his' : 'her'), 3200);
+  }, {threshold: .6});
+  fio.observe($('fact'));
+}
 
 /* ---------- contact ---------- */
 $('copy').addEventListener('click', async () => {
